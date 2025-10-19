@@ -1,0 +1,149 @@
+# https://github.com/cprakash2118/DO380-18-Oct2025
+
+##-Point-1 
+Product - Red Hat OpenShift.
+1-) Cloud Edition:-
+   - OCP on AWS    - ROSA 
+   - OCP on Azure  - ARO 
+   - OCP on Dedicated - AWS/GCP platform and Managed by RH
+   - OCP on IBM       - ON IBM cloud 
+
+2-) Self Editon:-
+   - RHOKE (Basic)
+   - RHOCP (Standard)
+   - RHOPP (Add-on service)
+
+3) Add-on services:
+   - OpenShift AI 
+   - OpenShift Virtulization (KubeVirt)
+   - RHACM 
+   - RHACS 
+   - Quay
+   - 3SacleAPI 
+
+##-Point-2
+TOC and Classroom environment.
+
+- TOC
+Unit-1:- Authentication & and IdP management
+     - htpasswd 
+	 - LDAP integration 
+	 - LDAP Group sync
+     - LDAP Group sync automation 
+     - Client Certificate (Backdoor admin use this).
+     - OpenIDConnect (OIDC) - RHSSO as OIDC) 	 
+Unit-2:- Backup, Restore and Migration using OADP 
+     - Manual Backup/Restore understaning 
+	 - OADP understaning
+	 - Backup-Restore.
+	 Note: Application level backup-restore.
+Unit-3:- MachineConfig - MCS/MCO/MC/MCP etc 
+Unit-4:- Pod placement/scheduling 
+Unit-5:- ArgoCD 
+Unit-6:- Red Hat OpenShift Monitoring stack (CO) 
+UNit-7:- Red Hat OpenShift Logging Stack (OLM) 
+
+
+- Classroom environment:-
+1-) Users Details:-
+   - Login to VMs/Servers:-
+	  student/student [sudo access]
+	  root/redhat
+   
+   - Login to OCP cluster.
+     userName=admin/developer/kubeadmin 
+      admin/redhatocp  - LDAP account  
+      developer/developer - LDAP account
+      kubeadmin/kubeadmin-password-file (Local - on "utility" - /home/lab/ocp4/auth/{kubeconfig,kubeadmin-password-file}
+   
+   **************************** Start 
+   API URL - https://api.clusterName.baseDomain:6443 
+   Web Console - https://appName-nsName.apps.clusterName.baseDomain
+   
+   baseDomain- citi.com 
+   clusterName- cluster-apac 
+    - API URL - https://api.cluster-apac.citi.com:6443 
+	- Web URL - https://console-openshift-console.apps.cluster-apac.citi.com 
+   
+   clusterName- cluster-na 
+    - API URL - https://api.cluster-na.citi.com:6443 
+	- Web URL - https://console-openshift-console.apps.cluster-na.citi.com 
+   
+   clusterName- cluster-emea 
+    - API URL - https://api.cluster-emea.citi.com:6443 
+	- Web URL - https://console-openshift-console.apps.cluster-emea.citi.com 
+   
+   As per DO380 labs -
+    clusterName=ocp4 
+	baseDomain=example.com 
+   
+   - API URL - https://api.ocp4.example.com:6443 
+   - Web Console URL - https://console-openshift-console.apps.ocp4.example.com 
+    **************************** End here 
+	
+
+2-) Network and DOmain:-
+       NetworkName              Domain Name                     Netwrok Range 
+   - classroom network        example.com                     172.25.252.0/24 
+   - Student Network         lab.example.com                  172.25.250.0/24 
+   - cluster Network         ocp4.example.com                 192.168.50.0/24 
+   
+   quay.io 
+   registry.redhat.io 
+
+3) Servers/VMs details:-
+   
+   - workstation.lab.example.com  [jump server - oc/helm]
+   - bastion.lab.example.com      [Connect student network to Classroom network]
+   - classroom.example.com        [Internet connectivity]
+   - utility.lab.example.com      [HAproxy/DNS/DHCP/PXE/APache/NFS-Server etc]
+   - master01-03.ocp4.example.com [Master node only]
+   - worker01-03.ocp4.example.com [Worker node]
+   - idm.ocp4.example.com         [LDAP server - admin/developer belongs to this LDAP server]   
+   - rhds.ocp4.example.com        [2nd LDAP node - used for labs and operations]
+   - sso.ocp4.example.com         [OIDC node - Red Hat SSO ]
+   - cpeh.ocp4.example.com        [ODF -External]
+     ODF - [Cpeh + NooBaa]
+	   Cpeh - Block using RBD, File Storage using cephfs, Object Storage using RGW 
+	   NooBaa - only object storage via MCG [It connect to any S3 - Azure,AWS,GCS etc]
+   - registry.ocp4.example.com    [ registry and Git repo]	
+
+###################
+Oauth service - Identity Broker 
+IdP=htpasswd,LDAP,OIDC 
+
+LDAP Login - admin/redhatocp (cluster-admin)
+
+-------
+user1-5   - sre-team    IdP-htpasswd-SRE  [admin user with 'red' password]
+user6-10  - devps-team  IdP-htpasswd-DevOps
+user11-20 - myapp-team  IdP-htpasswd-Myapp 
+some default LDAP user - IdP-LDAP-rhds 
+admin/developer  - IdP-LDAP-idm  
+-------
+
+Oauth -> OpenShift-apiserver (Proxy) -> kube-apiserver -> 
+
+Oauth - application running w.r.t "openshift-authentication"
+OCP apiserver - application running w.r.t "openshift-apiserver 
+kube apiserver - application running w.r.t "openshift-kube-apiserver
+
+
+oauth 
+openshift-apiserver 
+
+kubelet
+kube-apiserver 
+etcd 
+kube-controller-manager 
+kube-scheduler 
+
+
+remove the entry of user from database (htpasswd - from secret)
+remove user level entry for the same user 
+remove identity lvel entry for the same user 
+
+
+
+
+
